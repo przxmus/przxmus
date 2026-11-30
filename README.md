@@ -11,6 +11,8 @@
 - [Agent Awake](https://github.com/przxmus/agent-awake) — Keep your Mac awake while Claude Code or Codex works.
 - [Better Markers](https://github.com/przxmus/better-markers) — Take your OBS recording markers into your video editor.
 - [Minecraft Asset Explorer](https://github.com/przxmus/minecraft-asset-explorer) — Browse and export Minecraft assets.
+- [Deej UI](https://github.com/przxmus/deejui) — A lightweight Windows interface for the deej volume mixer.
+- [Tipply SDK TS](https://github.com/przxmus/tipply-sdk-ts) — An unofficial TypeScript SDK for Tipply.pl.
 
 [All repositories](https://github.com/przxmus?tab=repositories)
 
