@@ -1,4 +1,4 @@
-name: user-statistician
+name: Profile language stats
 
 on:
   schedule:
@@ -28,20 +28,13 @@ jobs:
           rm -f images/userstats.svg
           rm -f images/userstats-*.svg
 
-      - name: Generate minimal dark language stats
-        uses: cicirello/user-statistician@v1
-        with:
-          image-file: ${{ steps.vars.outputs.svg }}
-          colors: dark
-          include-title: false
-          show-border: false
-          category-order: languages
-          animated-language-chart: false
-          commit-and-push: false
-          locale: en
-
+      - name: Generate language distribution
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Use a dedicated token with read access to the repositories to include.
+          GH_TOKEN: ${{ secrets.LANGUAGE_STATS_TOKEN }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+          STATS_IMAGE: ${{ steps.vars.outputs.svg }}
+        run: python3 scripts/language-stats.py "$PROFILE_OWNER" "$STATS_IMAGE"
 
       - name: Update README image path
         run: |
