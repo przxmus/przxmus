@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from html import escape
 import json
+from math import cos, sin, tau
 import os
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -52,6 +53,8 @@ def collect(owner):
                 raise SystemExit("A repository exceeds the language query limit.")
             for edge in repo["languages"]["edges"]:
                 language = edge["node"]
+                if language["name"] == "PHP":
+                    continue
                 totals[language["name"]] += edge["size"]
                 colors[language["name"]] = language["color"] or "#959da5"
         if not repositories["pageInfo"]["hasNextPage"]:
@@ -72,7 +75,7 @@ def render(totals, colors):
     if other:
         rows.append(("Other", other, "#959da5"))
 
-    height = 65 + 21 * len(rows)
+    height = max(211, 42 + 21 * len(rows))
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="410" height="{height}" '
         f'viewBox="0 0 410 {height}" role="img" aria-labelledby="title">',
@@ -81,18 +84,32 @@ def render(totals, colors):
         '<g fill="#c9d1d9" font-family="Verdana, sans-serif" font-size="13">',
         '<text x="15" y="24" font-weight="600">Language Distribution</text>',
     ]
-    offset = 0
+    center_x, center_y, radius = 302, 123, 80
+    svg.append(f'<circle cx="{center_x}" cy="{center_y}" r="{radius + 1}" fill="#fff"/>')
+    angle = -tau / 4
+    for _, size, color in rows:
+        color = escape(color, quote=True)
+        if size == total:
+            svg.append(f'<circle cx="{center_x}" cy="{center_y}" r="{radius}" fill="{color}"/>')
+            break
+        sweep = tau * size / total
+        end = angle + sweep
+        start_x, start_y = center_x + radius * cos(angle), center_y + radius * sin(angle)
+        end_x, end_y = center_x + radius * cos(end), center_y + radius * sin(end)
+        svg.append(
+            f'<path fill="{color}" d="M {center_x} {center_y} '
+            f'L {start_x:.4f} {start_y:.4f} A {radius} {radius} 0 '
+            f'{int(sweep > tau / 2)} 1 {end_x:.4f} {end_y:.4f} Z"/>'
+        )
+        angle = end
+
     for index, (name, size, color) in enumerate(rows):
-        width = 380 * size / total
-        y = 67 + 21 * index
+        y = 55 + 21 * index
         color = escape(color, quote=True)
         svg.extend([
-            f'<rect x="{15 + offset:.3f}" y="36" width="{width:.3f}" height="10" fill="{color}"/>',
             f'<rect x="15" y="{y - 10}" width="11" height="11" rx="2" fill="{color}"/>',
-            f'<text x="35" y="{y}">{escape(name)}</text>',
-            f'<text x="395" y="{y}" text-anchor="end">{100 * size / total:.2f}%</text>',
+            f'<text x="35" y="{y}">{escape(name)} {100 * size / total:.2f}%</text>',
         ])
-        offset += width
     svg.append("</g></svg>")
     return "\n".join(svg) + "\n"
 
