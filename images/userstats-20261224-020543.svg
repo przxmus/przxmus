@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="252" viewBox="0 0 410 252" role="img" aria-labelledby="title">
+<title id="title">Language Distribution</title>
+<rect width="100%" height="100%" fill="#0d1117"/>
+<g fill="#c9d1d9" font-family="Verdana, sans-serif" font-size="13">
+<text x="15" y="24" font-weight="600">Language Distribution</text>
+<circle cx="302" cy="123" r="81" fill="#fff"/>
+<path fill="#000080" d="M 302 123 L 302.0000 43.0000 A 80 80 0 0 1 359.5778 178.5410 Z"/>
+<path fill="#f1e05a" d="M 302 123 L 359.5778 178.5410 A 80 80 0 0 1 248.5819 182.5525 Z"/>
+<path fill="#3178c6" d="M 302 123 L 248.5819 182.5525 A 80 80 0 0 1 222.0841 126.6670 Z"/>
+<path fill="#663399" d="M 302 123 L 222.0841 126.6670 A 80 80 0 0 1 227.9774 92.6577 Z"/>
+<path fill="#7355dd" d="M 302 123 L 227.9774 92.6577 A 80 80 0 0 1 243.3571 68.5849 Z"/>
+<path fill="#ff3e00" d="M 302 123 L 243.3571 68.5849 A 80 80 0 0 1 258.3821 55.9368 Z"/>
+<path fill="#b07219" d="M 302 123 L 258.3821 55.9368 A 80 80 0 0 1 269.7533 49.7869 Z"/>
+<path fill="#3572A5" d="M 302 123 L 269.7533 49.7869 A 80 80 0 0 1 279.8986 46.1135 Z"/>
+<path fill="#e34c26" d="M 302 123 L 279.8986 46.1135 A 80 80 0 0 1 286.0153 44.6132 Z"/>
+<path fill="#959da5" d="M 302 123 L 286.0153 44.6132 A 80 80 0 0 1 302.0000 43.0000 Z"/>
+<rect x="15" y="45" width="11" height="11" rx="2" fill="#000080"/>
+<text x="35" y="55">Lua 37.21%</text>
+<rect x="15" y="66" width="11" height="11" rx="2" fill="#f1e05a"/>
+<text x="35" y="76">JavaScript 24.42%</text>
+<rect x="15" y="87" width="11" height="11" rx="2" fill="#3178c6"/>
+<text x="35" y="97">TypeScript 12.63%</text>
+<rect x="15" y="108" width="11" height="11" rx="2" fill="#663399"/>
+<text x="35" y="118">CSS 6.92%</text>
+<rect x="15" y="129" width="11" height="11" rx="2" fill="#7355dd"/>
+<text x="35" y="139">C# 5.71%</text>
+<rect x="15" y="150" width="11" height="11" rx="2" fill="#ff3e00"/>
+<text x="35" y="160">Svelte 3.92%</text>
+<rect x="15" y="171" width="11" height="11" rx="2" fill="#b07219"/>
+<text x="35" y="181">Java 2.57%</text>
+<rect x="15" y="192" width="11" height="11" rx="2" fill="#3572A5"/>
+<text x="35" y="202">Python 2.15%</text>
+<rect x="15" y="213" width="11" height="11" rx="2" fill="#e34c26"/>
+<text x="35" y="223">HTML 1.25%</text>
+<rect x="15" y="234" width="11" height="11" rx="2" fill="#959da5"/>
+<text x="35" y="244">Other 3.20%</text>
+</g></svg>

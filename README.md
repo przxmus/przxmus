@@ -19,6 +19,6 @@
 <details>
 <summary>Language stats</summary>
 
-[![Language breakdown](./images/userstats.svg)](./images/userstats.svg)
+[![Language breakdown](./images/userstats-20261224-020543.svg)](./images/userstats-20261224-020543.svg)
 
 </details>
