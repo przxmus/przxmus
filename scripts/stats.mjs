@@ -19,6 +19,7 @@ async function gql(query, variables = {}) {
     } catch (e) {
       problem = e.name;
     }
+    if (/FORBIDDEN|HTTP 401/.test(problem)) throw new Error(`GitHub refused the token (${problem}). It must be valid and have "Contents: Read-only" on all repositories.`);
     // A partial answer would silently shrink the numbers, so give up instead.
     if (attempt === 5) throw new Error(`GitHub GraphQL failed: ${problem}`);
     await new Promise((r) => setTimeout(r, attempt * 3000));
