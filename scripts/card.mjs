@@ -21,7 +21,7 @@ const cells=S.days.map((d,i)=>({w:Math.floor((i+first)/7),r:(i+first)%7,c:lv(d.c
 for(const{w,r,c}of cells)if(c&&stops.includes(w))low[w]=Math.max(low[w]??0,r);
 let b=`<defs><pattern id="sl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#000" opacity=".3"/></pattern><radialGradient id="v" r=".75"><stop offset=".65" stop-opacity="0"/><stop offset="1" stop-opacity=".5"/></radialGradient><clipPath id="c"><rect width="${W}" height="${H}" rx="22"/></clipPath></defs><g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="#0d0620"/>`;
 const NAMEY=75;
-b+=`<path transform="translate(${Lx} 32) scale(${54/1052.1})" d="${LP}" fill="${Y0}"/>`+T(98,NAMEY,'PRZXMUS',28,'#fff')+T(Rx,50,'CONTRIBUTIONS LAST YEAR',10,VI,end)+T(Rx,82,num(S.year),20,Y0,end);
+b+=`<path transform="translate(${Lx} 32) scale(${54/1052.1})" d="${LP}" fill="${Y0}"/>`+T(98,NAMEY,'PRZXMUS',28,'#fff')+T(Rx,50,'HITS LAST YEAR',10,VI,end)+T(Rx,82,num(S.year),20,Y0,end);
 b+=T(Lx,121,'FULL-STACK DEV WITH A FLEET OF AI AGENTS',12,'#fff')+T(Lx,147,'PRZEMYSŁAW, 19, LUBLIN, POLAND',12,VI);
 b+=`<g class="ow"><rect x="601" y="105" width="196" height="42" fill="${Y0}"/><path d="M601 105h4v4h-4zM793 105h4v4h-4zM601 143h4v4h-4zM793 143h4v4h-4z" fill="#0d0620"/>${T(700,133,'OPEN FOR WORK',12,'#0d0620',mid)}</g><g transform="translate(0 66)">`;
 for(const{w,r,c}of cells){const h=low[w]===r;b+=`<rect ${h?`class="hit" style="animation-delay:${(stops.indexOf(w)*cyc/6+.62).toFixed(2)}s;--f:${pal[c]}"`:''} x="${X(w)}" y="${Y(r)}" width="12" height="12" fill="${pal[c]}"/>`}
@@ -36,10 +36,10 @@ b+=head(Lx,560,'PLAYING HOURS')+head(Mx,560,'PLAYER STATS');
 const mh=Math.max(...S.hours);S.hours.forEach((v,h)=>{const N=Math.max(1,Math.round(v/mh*12)),pk=v===mh;for(let j=0;j<N;j++)b+=`<rect class="px" style="animation-delay:${f1(.8+h*.04+j*.03)}s" x="${f1(Lx+h*14.7)}" y="${708-j*11}" width="12" height="9" fill="${pk?Y0:j>8?PK:PU}"/>`});
 [0,6,12,18].forEach(h=>b+=T(f1(Lx+h*14.7),740,String(h).padStart(2,'0'),10,VI));b+=T(394,740,'24',10,VI,end);
 const days=['MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY','SUNDAY'];
-[['PLAYING SINCE',String(S.since)],['TOTAL COMMITS',num(S.commits)],['LONGEST COMBO',S.best+' DAYS'],['CURRENT COMBO',S.current+' DAYS'],['ACTIVE DAYS',S.active+'/365'],['BEST DAY',S.bestDay+' HITS'],['FAVORITE DAY',days[S.weekdays.indexOf(Math.max(...S.weekdays))]]].forEach(([k,v],i)=>{const y=594+i*24.3;b+=T(Mx,y,k,12,LI)+T(Rx,y,v,12,CY,end);const a=Mx+k.length*12+8,z=Rx-v.length*12-8;for(let x=a;x<z;x+=12)b+=`<rect x="${x}" y="${y-4}" width="3" height="3" fill="#4a3570"/>`});
+[['PLAYING SINCE',String(S.since)],['TOTAL HITS',num(S.commits)],['LONGEST COMBO',S.best+' DAYS'],['CURRENT COMBO',S.current+' DAYS'],['ACTIVE DAYS',S.active+'/365'],['BEST DAY',S.bestDay+' HITS'],['FAVORITE DAY',days[S.weekdays.indexOf(Math.max(...S.weekdays))]]].forEach(([k,v],i)=>{const y=594+i*24.3;b+=T(Mx,y,k,12,LI)+T(Rx,y,v,12,CY,end);const a=Mx+k.length*12+8,z=Rx-v.length*12-8;for(let x=a;x<z;x+=12)b+=`<rect x="${x}" y="${y-4}" width="3" height="3" fill="#4a3570"/>`});
 // months
 const ms=[];for(let i=11,now=new Date(S.days.at(-1).date);i>=0;i--)ms.push(new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-i,1)));
-const mv=ms.map(d=>S.months[d.toISOString().slice(0,7)]||0),mm=Math.max(...mv);b+=head(Lx,790,'COMMITS PER MONTH');
+const mv=ms.map(d=>S.months[d.toISOString().slice(0,7)]||0),mm=Math.max(...mv);b+=head(Lx,790,'HITS PER MONTH')+T(Rx,788,'COMMITS',10,VI,end);
 ms.forEach((d,i)=>{const x=Lx+i*63.5,N=Math.max(1,Math.round(mv[i]/mm*14));for(let j=0;j<N;j++)b+=`<rect class="px" style="animation-delay:${f1(1.2+i*.07+j*.05)}s" x="${f1(x)}" y="${892-j*5}" width="55" height="4" fill="${mv[i]===mm?Y0:N>7?PK:PU}"/>`;b+=T(f1(x+27.5),892-N*5,mv[i],10,'#fff',mid)+T(f1(x+27.5),914,d.toLocaleString('en',{month:'short',timeZone:'UTC'}).toUpperCase(),10,VI,mid)});
 b+=head(Lx,966,'SELECT GAME');
 const G=[['VERSEDESK','WRITE LYRICS','WITH RHYMES',PK,['..###...','..###...','..###...','#.###.#.','#.###.#.','.#####..','...#....','..###...']],['ŚLADOWO','GUESS THE','POLISH SONG',Y0,['..######','..######','..#....#','..#....#','..#....#','###..###','###..###','.#....#.']],['DEEJ UI','LIGHTWEIGHT','VOLUME MIXER',CY,['.#..#..#','.#..#..#','###.#..#','.#..#.##','.#.###.#','.#..#..#','.#..#..#','.#..#..#']]];
