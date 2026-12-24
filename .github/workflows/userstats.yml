@@ -1,13 +1,18 @@
-name: Profile language stats
+name: Profile card
 
 on:
   schedule:
     - cron: "0 2 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: profile-card
+  cancel-in-progress: false
+
 jobs:
-  stats:
+  card:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
 
@@ -15,42 +20,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Prepare timestamped SVG path
-        id: vars
-        run: |
-          ts="$(date -u +'%Y%m%d-%H%M%S')"
-          svg="images/userstats-${ts}.svg"
-          echo "ts=${ts}" >> "$GITHUB_OUTPUT"
-          echo "svg=${svg}" >> "$GITHUB_OUTPUT"
-
-      - name: Remove previous stats SVG files
-        run: |
-          rm -f images/userstats.svg
-          rm -f images/userstats-*.svg
-
-      - name: Generate language distribution
+      - name: Draw the card
         env:
-          # Use a dedicated token with read access to the repositories to include.
+          # Dedicated token with read access to the repositories to count.
           GH_TOKEN: ${{ secrets.LANGUAGE_STATS_TOKEN }}
-          PROFILE_OWNER: ${{ github.repository_owner }}
-          STATS_IMAGE: ${{ steps.vars.outputs.svg }}
-        run: python3 scripts/language-stats.py "$PROFILE_OWNER" "$STATS_IMAGE"
+        run: node scripts/card.mjs
 
-      - name: Update README image path
-        run: |
-          svg="${{ steps.vars.outputs.svg }}"
-          perl -i -pe 's#\./images/userstats[^)]*#./'"$svg"'#g' README.md
-
-      - name: Commit and push refreshed stats
+      - name: Commit and push the refreshed card
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A images README.md
-
+          git add images
           if git diff --staged --quiet; then
             echo "No changes to commit"
             exit 0
           fi
-
-          git commit -m "chore(profile): refresh stats SVG (${{ steps.vars.outputs.ts }})"
+          git commit -m "chore(profile): refresh card"
           git push
