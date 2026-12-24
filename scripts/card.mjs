@@ -53,7 +53,12 @@ const inner=b.slice(b.indexOf('</defs>')+7),defs=b.slice(0,b.indexOf('</defs>')+
 const [top0,g1,g2,g3,foot]=inner.split('<!--cut-->');
 const bg=`<rect width="${W}" height="${H}" fill="#0d0620"/>`,over=`<rect width="${W}" height="${H}" fill="url(#sl)"/><rect width="${W}" height="${H}" fill="url(#v)"/>`,open='<g clip-path="url(#c)">'+bg+'<g transform="translate(0 66)">';
 const slice=(name,x,y,w,h,body,label)=>fs.writeFileSync(at(`../images/${name}.svg`),`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="${label}"><style>${css}</style>${defs}${body}</svg>`);
-slice('card-top',0,0,W,1040,top0+'</g>'+over+'</g>',`przxmus, full-stack dev, open for work. ${num(S.commits)} commits since ${S.since}. AI models: ${top.map(m=>m[0]+' '+m[1].toFixed(1)+'%').join(', ')}. Languages: ${L.map(l=>l.name+' '+Math.round(l.pct)+'%').join(', ')}.`);
+// Keep every slice but the last row taller than ~70 units: on phones a row shorter than the 24px text line leaves a gap.
+const [head0,stats0]=top0.split('<g transform="translate(0 66)">');
+slice('card-header',0,0,W,88,head0+over+'</g>',`przxmus. ${num(S.year)} contributions in the last year.`);
+slice('card-bio',0,88,592,92,head0+over+'</g>','Full-stack dev with a fleet of AI agents. Przemysław, 19, Lublin, Poland.');
+slice('open-for-work',592,88,248,92,head0+over+'</g>','Open for work');
+slice('card-stats',0,180,W,860,open+stats0+'</g>'+over+'</g>',`${num(S.commits)} commits since ${S.since}. AI models: ${top.map(m=>m[0]+' '+m[1].toFixed(1)+'%').join(', ')}. Languages: ${L.map(l=>l.name+' '+Math.round(l.pct)+'%').join(', ')}.`);
 [['game-versedesk',0,292,g1,'VerseDesk'],['game-sladowo',292,256,g2,'Śladowo'],['game-deejui',548,292,g3,'Deej UI']].forEach(([n,x,w,g,l])=>slice(n,x,1040,w,100,open+g+'</g>'+over+'</g>',l));
 const F2=foot.slice(0,foot.indexOf('</g>'));
 slice('contact-mail',0,1140,420,52,open+F2+'</g>'+over+'</g>','Mail przxmus@icloud.com');slice('contact-discord',420,1140,420,52,open+F2+'</g>'+over+'</g>','Discord @przxmus');
